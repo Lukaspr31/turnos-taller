@@ -1,0 +1,38 @@
+name: Solicitud de turno
+description: Pedí un turno para service, mantenimiento o arreglo
+title: "Turno: "
+labels: ["turno"]
+body:
+  - type: input
+    id: cliente
+    attributes:
+      label: Nombre y apellido
+    validations:
+      required: true
+  - type: input
+    id: fecha
+    attributes:
+      label: Fecha preferida
+      placeholder: AAAA-MM-DD
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de servicio
+      options:
+        - Service completo
+        - Mantenimiento
+        - Arreglo / reparación
+        - Frenos
+        - Puesta a punto para viajar
+    validations:
+      required: true
+  - type: input
+    id: moto
+    attributes:
+      label: Moto (marca, modelo y año)
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Detalle del arreglo o consulta

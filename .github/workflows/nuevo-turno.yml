@@ -1,0 +1,21 @@
+name: Nuevo turno
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+jobs:
+  responder:
+    if: contains(github.event.issue.labels.*.name, 'turno')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comentar recepción
+        uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: "Recibimos tu solicitud de turno. Te confirmamos fecha y horario a la brevedad."
+            });
